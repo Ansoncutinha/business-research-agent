@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Business Research Agent — Cited 1-Page Company Briefs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero-card no-print">
+      <div class="hero-top">
+        <div class="eyebrow-row">
+          <span class="eyebrow-label">QUEST 1</span>
+          <span class="pill-accent">YOUR NEXT MOVE</span>
+          <span class="status-pill" id="health-pill">8 PUBLIC SOURCES · READY</span>
+        </div>
+        <div class="xp-badge" id="engine-badge">+200 XP · Cited Brief</div>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <h1 class="hero-title">Business research agent</h1>
+          <p class="hero-subtitle">
+            Write a cited 1-page brief on any company — searches public sources for what they sell, who their customers are, their online presence, and 3 growth ideas, while explicitly flagging anything it could not verify.
+          </p>
+        </div>
+        <aside class="win-box" aria-label="Win condition">
+          <span class="win-label">WIN CONDITION</span>
+          <p class="win-text">An agent that produces a cited 1-page brief and flags unverified points.</p>
+        </aside>
+      </div>
+    </header>
+
+    <main class="workspace-grid">
+      <aside class="controls-column no-print">
+        <section class="panel">
+          <div class="panel-header">
+            <span class="section-label">1. TARGET COMPANY</span>
+          </div>
+          <form id="research-form" class="research-form">
+            <div class="field-group">
+              <label class="field-label" for="company-input">Business Name</label>
+              <input
+                type="text"
+                id="company-input"
+                class="text-input"
+                placeholder="e.g. Stripe, Linear, Patagonia..."
+                maxlength="100"
+                required
+              />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="website-input">
+                Official Website Hint <span class="label-optional">(optional)</span>
+              </label>
+              <input
+                type="text"
+                id="website-input"
+                class="text-input"
+                placeholder="e.g. linear.app (helps disambiguate)"
+                maxlength="120"
+              />
+            </div>
+
+            <div class="quick-examples">
+              <span class="examples-label">Try:</span>
+              <button type="button" class="chip-btn" data-company="Stripe" data-website="stripe.com">Stripe</button>
+              <button type="button" class="chip-btn" data-company="Linear" data-website="linear.app">Linear</button>
+              <button type="button" class="chip-btn" data-company="Patagonia" data-website="patagonia.com">Patagonia</button>
+              <button type="button" class="chip-btn" data-company="Duolingo" data-website="duolingo.com">Duolingo</button>
+              <button type="button" class="chip-btn chip-btn-warn" data-company="Northstar Artisan Roasters" data-website="">Unverified Test</button>
+            </div>
+
+            <button type="submit" id="run-btn" class="primary-btn">
+              <span id="run-btn-text">Research &amp; Write 1-Page Brief</span>
+            </button>
+          </form>
+
+          <div class="error-banner" id="error-banner" hidden></div>
+        </section>
+
+        <section class="panel" id="trace-panel">
+          <div class="panel-header">
+            <span class="section-label">2. PUBLIC SOURCE TRACE</span>
+            <span class="mono-meta" id="trace-summary">Idle</span>
+          </div>
+          <ul class="trace-list" id="trace-list">
+            <li class="trace-empty">Run a company search to inspect live source checks, HTTP statuses, and retrieval latencies.</li>
+          </ul>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <span class="section-label">3. SAVED BRIEFS</span>
+            <span class="mono-meta" id="history-count">0 saved</span>
+          </div>
+          <ul class="history-list" id="history-list">
+            <li class="trace-empty">No saved briefs yet.</li>
+          </ul>
+        </section>
+      </aside>
+
+      <section class="brief-stage" aria-live="polite">
+        <div class="brief-toolbar no-print" id="brief-toolbar" hidden>
+          <div class="toolbar-status">
+            <span class="badge-pill" id="toolbar-verified-pill">0 verified</span>
+            <span class="badge-pill badge-pill-warn" id="toolbar-unverified-pill">0 unverified flagged</span>
+          </div>
+          <div class="toolbar-actions">
+            <button type="button" class="ghost-btn" id="copy-md-btn">Copy Markdown</button>
+            <button type="button" class="ghost-btn" id="download-md-btn">Download .md</button>
+            <button type="button" class="ghost-btn" id="print-btn">Print / Save PDF</button>
+          </div>
+        </div>
+
+        <div id="empty-state" class="empty-state-card">
+          <div class="empty-icon" aria-hidden="true">📄</div>
+          <h2>Ready to compile a cited 1-page company brief</h2>
+          <p>
+            Enter any company name on the left. The agent concurrently queries <strong>Official Website &amp; subpages</strong>, <strong>Wikipedia</strong>, <strong>Wikidata</strong>, <strong>DuckDuckGo</strong>, <strong>Clearbit</strong>, <strong>Google News RSS</strong>, <strong>Hacker News</strong>, and <strong>GitHub</strong>, cites every verified claim, and flags anything it could not verify.
+          </p>
+        </div>
+
+        <div id="loading-state" class="empty-state-card" hidden>
+          <div class="spinner" aria-hidden="true"></div>
+          <h2 id="loading-title">Researching public sources...</h2>
+          <p>Querying official website, knowledge graphs, press feeds, and developer registries, then auditing verification gaps.</p>
+        </div>
+
+        <article id="brief-sheet" class="brief-sheet" hidden>
+          <!-- Populated dynamically by app.js -->
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
